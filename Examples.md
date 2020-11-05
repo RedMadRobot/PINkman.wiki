@@ -31,7 +31,26 @@ val pinkman = Pinkman(applicationContext, pinBlacklist = listOf("8557", "2392", 
 ```
 
 # Using coroutines
-TBD
 
+```kotlin
+val pinIsCreated = MutableLiveData<Boolean>()
+
+fun createPin(pin: String) {
+    viewModelScope.launch {
+        pinkman.createPinAsync(pin)
+        pinIsCreated.value = true
+    }
+}
+```
+
+```kotlin
+val pinIsValid = MutableLiveData<Boolean>()
+
+fun validatePin(pin: String) {
+    viewModelScope.launch {
+        pinIsValid.value = pinkman.isValidPinAsync(pin)
+    }
+}
+```
 # Using RxJava
 TBD
